@@ -1,23 +1,14 @@
 import express from "express";
+import projectRoutes from "./src/routes/projectRoutes.js";
+import tasksRoutes from "./src/routes/taskRoutes.js";
 
 const app = express();
 
-app.get("/", (req, res) => {
-  res.send("Bem-vindo ao TaskFlow");
-});
+app.use(express.json());
 
-app.get("/projects", (req, res) => {
-  res.send("Lista de projetos do TaskFlow");
-});
-
-app.get("/projects/:id", (req, res) => {
-  res.send(`Detalhes do projeto ${req.params.id}`);
-});
-
-app.get("/tasks/:id", (req, res) => {
-  res.send(`Detalhes da tarefa ${req.params.id}`);
-});
+app.use("/projects", projectRoutes);
+app.use("/tasks", tasksRoutes);
 
 app.listen(3000, () => {
-  console.log("Servidor TaskFlow rodando na porta 300!");
+  console.log("Servidor WorkBoard rodando na porta 300!");
 });
