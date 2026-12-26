@@ -27,7 +27,7 @@ Este projeto está sendo desenvolvido como parte da minha jornada de aprendizado
 - Definição de prioridades e prazos.
 - Filtros para organização das atividades.
 
-## 📚 O que estae projeto ensina ?
+## 📚 O que este projeto ensina ?
 
 Durante o desenvolvimento do WorkBoard, estou aprofundando meus conhecimentos em:
 
