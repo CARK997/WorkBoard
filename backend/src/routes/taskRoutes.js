@@ -1,17 +1,13 @@
 import express from "express";
-import { createTask } from "../controllers/taskController.js";
+import { createTask, getTasks, getTaskById } from "../controllers/taskController.js";
 
 const router = express.Router();
 
-router.get("/", (req, res) => {
- res.send("Lista de tarefas do WorkBoard");
-});
+router.get("/", getTasks);
 
-router.get("/:id", (req, res) => {
-  res.send(`Detalhes da tarefa ${req.params.id}`);
-});
+router.get("/:id", getTaskById);
 
-router.post("/", createTask); 
+router.post("/", createTask);
 
 
 

@@ -18,3 +18,19 @@ export const createTask = async (taskData) => {
 
   return result;
 };
+
+export const getTasks = async () => {
+  const [rows] = await pool.query("SELECT * FROM task");
+
+  return rows;
+};
+export const getTaskById = async (id) => {
+
+    const [rows] = await pool.query(
+        "SELECT * FROM task WHERE id = ?",
+        [id]
+    );
+
+
+    return rows[0];
+};
